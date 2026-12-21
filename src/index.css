@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-[#F5F1EA] text-[#1A1815];
+    font-family: 'Fraunces', 'Georgia', serif;
+  }
+  h1, h2, h3, h4 {
+    @apply font-light;
+    letter-spacing: -0.02em;
+    line-height: 120%;
+  }
+  ::selection {
+    @apply bg-[#1A1815] text-[#F5F1EA];
+  }
+}
+
+@layer utilities {
+  .font-sans-ui {
+    font-family: 'Jost', 'Helvetica Neue', sans-serif;
+  }
+  .tracking-editorial {
+    letter-spacing: 0.22em;
+  }
+  .animate-fade-up {
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.9s ease both;
+  }
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #F5F1EA; }
+::-webkit-scrollbar-thumb { background: #C9BFB0; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #A89880; }
